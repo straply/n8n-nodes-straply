@@ -5,6 +5,17 @@ on 140M+ U.S. homes (50 states + DC). Search listings, look up any home by addre
 market stats, and react to the daily change feed (new listings, price cuts, pending, sold) in your
 workflows. Also usable as a tool by n8n AI agents.
 
+## Use it to
+
+- **Value a home**: get the value estimate, rent estimate, last sale and full price history for an address
+- **Pull comps**: search recently sold homes within a radius of a property, filtered by beds, size and year built
+- **Find listings**: homes for sale, pending, coming soon or for rent in a ZIP, city or radius, with price and size filters
+- **Watch a market**: a daily feed of new listings, price cuts and increases, pending, sold and delisted homes in a ZIP or state
+- **Size up a ZIP**: market stats such as active listings, median list price and sales in the last 12 months
+- **Enrich your records**: match an address to a property with beds, baths, size, year built, lot, parcel number and MLS number
+
+Coverage: 140M+ homes, all 50 states + DC, refreshed daily. Try it free for 7 days: https://straply.com/pricing
+
 ## Install
 
 In n8n: **Settings → Community Nodes → Install**, enter `n8n-nodes-straply`.
