@@ -1,0 +1,13 @@
+name: test
+on: [push, pull_request]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --ignore-scripts && npm install --ignore-scripts --no-save eslint@8 @typescript-eslint/parser eslint-plugin-n8n-nodes-base jsonc-eslint-parser
+      - run: npx eslint nodes credentials package.json
+      - run: npm run build

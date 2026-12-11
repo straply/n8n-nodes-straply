@@ -1,0 +1,49 @@
+{
+  "name": "n8n-nodes-straply",
+  "version": "0.1.0",
+  "description": "n8n node for the Straply API: search, look up and track 140M+ U.S. homes (listings, sales, rents, estimates, ZIP market stats, daily change feed).",
+  "keywords": [
+    "n8n-community-node-package",
+    "n8n",
+    "real estate",
+    "property data",
+    "housing",
+    "listings"
+  ],
+  "license": "MIT",
+  "homepage": "https://straply.com/docs/getting-started/",
+  "author": {
+    "name": "Straply",
+    "email": "hello@straply.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/straply/n8n-nodes-straply.git"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc && cp nodes/Straply/straply.svg nodes/Straply/Straply.node.json dist/nodes/Straply/",
+    "prepublishOnly": "npm run build"
+  },
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "credentials": [
+      "dist/credentials/StraplyApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/Straply/Straply.node.js"
+    ]
+  },
+  "devDependencies": {
+    "n8n-workflow": "^1.82.0",
+    "typescript": "^5.6.0"
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  }
+}
