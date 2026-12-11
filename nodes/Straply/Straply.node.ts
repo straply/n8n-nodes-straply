@@ -1,3 +1,4 @@
+import { NodeConnectionTypes } from 'n8n-workflow';
 import type { INodeProperties, INodeType, INodeTypeDescription } from 'n8n-workflow';
 
 const show = (resource: string, operation?: string) => ({
@@ -67,14 +68,14 @@ export class Straply implements INodeType {
 	description: INodeTypeDescription = {
 		displayName: 'Straply',
 		name: 'straply',
-		icon: 'file:straply.svg',
+		icon: { light: 'file:straply.svg', dark: 'file:straply.dark.svg' },
 		group: ['transform'],
 		version: 1,
 		subtitle: '={{ $parameter["operation"] + ": " + $parameter["resource"] }}',
 		description: 'Daily-fresh data on 140M+ U.S. homes: listings, sales, rents, estimates, market stats and changes',
 		defaults: { name: 'Straply' },
-		inputs: ['main'] as any,
-		outputs: ['main'] as any,
+		inputs: [NodeConnectionTypes.Main],
+		outputs: [NodeConnectionTypes.Main],
 		usableAsTool: true,
 		credentials: [{ name: 'straplyApi', required: true }],
 		requestDefaults: { baseURL: 'https://api.straply.com', headers: { Accept: 'application/json' } },
@@ -123,11 +124,16 @@ export class Straply implements INodeType {
 						routing: { request: { method: 'GET', url: '/golden/changes/summary' } } },
 				],
 			},
-			{ displayName: 'Days', name: 'days', type: 'number', typeOptions: { minValue: 1, maxValue: 30 }, default: 1, displayOptions: show('change'), routing: qs('days', '={{ $value }}') },
-			{ displayName: 'ZIP Code', name: 'changeZip', type: 'string', default: '', displayOptions: show('change', 'getMany'), routing: qs('zip') },
-			{ displayName: 'State', name: 'changeState', type: 'string', default: '', placeholder: 'TX', displayOptions: show('change', 'getMany'), routing: qs('state') },
-			{ displayName: 'Change Types', name: 'changeType', type: 'string', default: '', placeholder: 'new_listing,price_cut,just_sold', description: 'Comma-separated, e.g. new_listing, price_cut, price_increase, went_pending, just_sold, back_on_market, delisted', displayOptions: show('change', 'getMany'), routing: qs('change_type') },
-			{ displayName: 'Limit', name: 'changeLimit', type: 'number', typeOptions: { minValue: 1 }, default: 100, description: 'Max number of results to return', displayOptions: show('change', 'getMany'), routing: qs('limit', '={{ $value }}') },
+			{ displayName: 'Days', name: 'days', type: 'number', required: true, typeOptions: { minValue: 1, maxValue: 30 }, default: 1, displayOptions: show('change'), routing: qs('days', '={{ $value }}') },
+			{ displayName: 'Limit', name: 'changeLimit', type: 'number', required: true, typeOptions: { minValue: 1 }, default: 100, description: 'Max number of results to return', displayOptions: show('change', 'getMany'), routing: qs('limit', '={{ $value }}') },
+			{
+				displayName: 'Options', name: 'changeOptions', type: 'collection', placeholder: 'Add Option', default: {}, displayOptions: show('change', 'getMany'),
+				options: [
+					{ displayName: 'Change Types', name: 'changeType', type: 'string', default: '', placeholder: 'new_listing,price_cut,just_sold', description: 'Comma-separated, e.g. new_listing, price_cut, price_increase, went_pending, just_sold, back_on_market, delisted', routing: qs('change_type') },
+					{ displayName: 'State', name: 'changeState', type: 'string', default: '', placeholder: 'TX', routing: qs('state') },
+					{ displayName: 'ZIP Code', name: 'changeZip', type: 'string', default: '', routing: qs('zip') },
+				],
+			},
 		],
 	};
 }

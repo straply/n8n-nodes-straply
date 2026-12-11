@@ -1,8 +1,9 @@
-import type { IAuthenticateGeneric, ICredentialTestRequest, ICredentialType, INodeProperties } from 'n8n-workflow';
+import type { IAuthenticateGeneric, ICredentialTestRequest, ICredentialType, Icon, INodeProperties } from 'n8n-workflow';
 
 export class StraplyApi implements ICredentialType {
 	name = 'straplyApi';
 	displayName = 'Straply API';
+	icon: Icon = { light: 'file:../nodes/Straply/straply.svg', dark: 'file:../nodes/Straply/straply.dark.svg' };
 	documentationUrl = 'https://straply.com/docs/getting-started';
 	properties: INodeProperties[] = [
 		{

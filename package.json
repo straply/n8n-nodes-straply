@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-straply",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "n8n node for the Straply U.S. real estate data API: look up any of 140M+ homes by address; search for-sale, pending, sold and rental listings by ZIP, city or radius; get price and tax history, value and rent estimates, MLS numbers, ZIP market stats and a daily feed of new listings, price cuts and sales. All 50 states + DC, refreshed daily.",
   "keywords": [
     "n8n-community-node-package",
@@ -39,7 +39,7 @@
     "dist"
   ],
   "scripts": {
-    "build": "tsc && cp nodes/Straply/straply.svg nodes/Straply/Straply.node.json dist/nodes/Straply/",
+    "build": "tsc && cp nodes/Straply/straply.svg nodes/Straply/straply.dark.svg nodes/Straply/Straply.node.json dist/nodes/Straply/",
     "prepublishOnly": "npm run build"
   },
   "n8n": {
